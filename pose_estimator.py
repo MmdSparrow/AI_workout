@@ -1,14 +1,15 @@
 import cv2 as cv2
 import mediapipe as mp
 
-from config import RESOURCE_PATH
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 from mediapipe.tasks.python.vision import drawing_utils
 from mediapipe.tasks.python.vision import drawing_styles
 
+from common_configs import POSE_LANDMARK_MODEL_PATH
 
-class PoseTracker:
+
+class PoseEstimator:
     def __init__(
         self,
         min_pose_detection_confidence=0.5,
@@ -16,7 +17,7 @@ class PoseTracker:
         min_tracking_confidence=0.5,
         num_poses=1,
         output_segmentation_masks=False,
-        model_asset_path=RESOURCE_PATH,
+        model_asset_path=POSE_LANDMARK_MODEL_PATH,
     ):
         base_options = python.BaseOptions(
             model_asset_path=model_asset_path,  # load model from file
@@ -46,10 +47,10 @@ class PoseTracker:
         )
         if fps is not None:
             self.__draw_fps(frame, fps)
-        if result.pose_landmarks:
-            if draw_landamrks:
+        if draw_landamrks:
+            if result.pose_landmarks:
                 self.__draw_landmarks_on_image(frame, result.pose_landmarks)
-            return result.pose_landmarks
+        return result
 
     def __draw_fps(self, frame, fps):
         cv2.putText(
@@ -62,7 +63,7 @@ class PoseTracker:
             thickness=2,
             lineType=cv2.LINE_AA,
         )
-
+    
     def __draw_landmarks_on_image(self, rgb_image, result_pose_landmarks):
         pose_landmark_style = drawing_styles.get_default_pose_landmarks_style()
         pose_connection_style = drawing_utils.DrawingSpec(
@@ -79,6 +80,3 @@ class PoseTracker:
                 connection_drawing_spec=pose_connection_style,
                 is_drawing_landmarks=True,
             )
-
-    def __draw_landmarks_on_image_custom(self, rgb_image, result_pose_landmark):
-        pass
