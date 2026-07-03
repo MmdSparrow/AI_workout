@@ -1,9 +1,12 @@
 import os
 import cv2
 import time
+
 from datetime import datetime
 from pose_estimator import PoseEstimator
+
 from common_configs import RESULTS_PATH
+
 
 cap = cv2.VideoCapture(1)
 video_pose_tracker = PoseEstimator()
@@ -11,9 +14,9 @@ frame_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
 frame_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 fourcc = cv2.VideoWriter_fourcc(*"mp4v")
 now = datetime.now()
-date_string = now.strftime("%Y-%m-%d %H:%M:%S")
+date_string = now.strftime("%Y-%m-%d_%H-%M-%S")
 out = cv2.VideoWriter(
-    os.path.join(RESULTS_PATH, "pose_tracking", f"{date_string}.mp4"),
+    os.path.join(RESULTS_PATH, f"pose_estimator_{date_string}.mp4"),
     fourcc,
     20.0,
     (frame_width, frame_height),
@@ -32,7 +35,7 @@ while cap.isOpened():
     time_previous = time_current
     result = video_pose_tracker.track_frame(frame, current_frame_timestamp, True, fps)
     out.write(frame)
-    cv2.imshow("Pose Tracker", frame)
+    cv2.imshow("Pose estimator", frame)
     if cv2.waitKey(1) & 0xFF == 27:
         break
 

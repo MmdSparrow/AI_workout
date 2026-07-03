@@ -36,15 +36,11 @@ class PoseEstimator:
         )
         self.landmarker_detector = vision.PoseLandmarker.create_from_options(options)
 
-    def track_frame(
-        self, frame, current_frame_timestamp, draw_landamrks=False, fps=None
-    ):
+    def track_frame(self, frame, current_frame_timestamp, draw_landamrks=False, fps=None):
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
 
-        result = self.landmarker_detector.detect_for_video(
-            mp_image, int(current_frame_timestamp)
-        )
+        result = self.landmarker_detector.detect_for_video(mp_image, int(current_frame_timestamp))
         if fps is not None:
             self.__draw_fps(frame, fps)
         if draw_landamrks:
@@ -56,14 +52,14 @@ class PoseEstimator:
         cv2.putText(
             img=frame,
             text=f"FPS: {int(fps)}",
-            org=(5, 30),
+            org=(frame.shape[1] - 135, 30),
             fontFace=cv2.FONT_HERSHEY_COMPLEX,
             fontScale=1,
             color=(255, 0, 255),
             thickness=2,
             lineType=cv2.LINE_AA,
         )
-    
+
     def __draw_landmarks_on_image(self, rgb_image, result_pose_landmarks):
         pose_landmark_style = drawing_styles.get_default_pose_landmarks_style()
         pose_connection_style = drawing_utils.DrawingSpec(
