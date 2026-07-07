@@ -11,7 +11,7 @@ from common_configs import RESULTS_PATH, SAMPLE_BICEPS_CURL_VIDEO
 cap = cv2.VideoCapture(SAMPLE_BICEPS_CURL_VIDEO)
 biceps_curl = BicepsCurl()
 frame_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-frame_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) - 400
+frame_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 fourcc = cv2.VideoWriter_fourcc(*"mp4v")
 now = datetime.now()
 date_string = now.strftime("%Y-%m-%d_%H-%M-%S")
